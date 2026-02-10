@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoKredit.uz - Avtokredit 21% dan. Orzuingizdagi mashinani bugun oling! Ariza 2 daqiqada, tasdiqlash 15 daqiqada.">
+    <title>AutoKredit.uz - Avtokredit 21% dan | Orzuingizdagi mashinani oling</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-light: #f8fafc;
+            --green-accent: #22c55e;
+            --blue-primary: #2563eb;
+            --gray-text: #64748b;
+            --dark-text: #1e293b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--green-accent);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--green-accent);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-login {
+            padding: 0.5rem 1.25rem;
+            border: 2px solid var(--blue-primary);
+            color: var(--blue-primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--blue-primary);
+            color: var(--white);
+        }
+
+        .btn-download {
+            padding: 0.5rem 1.25rem;
+            background: var(--green-accent);
+            color: var(--white);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-download:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-text);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.9) 0%, rgba(37, 99, 235, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1600&q=80') center/cover;
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .hero-feature::before {
+            content: "✓";
+            background: var(--white);
+            color: var(--green-accent);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Calculator Card */
+        .calculator-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .calculator-card h3 {
+            color: var(--dark-text);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .calc-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-input-group label {
+            display: block;
+            color: var(--gray-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .calc-input-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .calc-input-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--green-accent);
+            cursor: pointer;
+        }
+
+        .calc-input-group input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--green-accent);
+            cursor: pointer;
+            border: none;
+        }
+
+        .calc-value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .calc-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--green-accent);
+        }
+
+        .calc-results {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .calc-result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .calc-result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .calc-result-label {
+            color: var(--gray-text);
+            font-weight: 500;
+        }
+
+        .calc-result-value {
+            font-weight: 700;
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+
+        .calc-result-value.highlight {
+            color: var(--green-accent);
+            font-size: 1.5rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--green-accent);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .app-hint {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .benefit-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--green-accent), var(--blue-primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .benefit-card p {
+            color: var(--gray-text);
+            line-height: 1.8;
+        }
+
+        .partners-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .partner-badge {
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--blue-primary);
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .review-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-accent), var(--blue-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .review-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            color: var(--gray-text);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* App Download Section */
+        .app-download-section {
+            background: linear-gradient(135deg, var(--green-accent) 0%, var(--blue-primary) 100%);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .app-download-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-download-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn-download-large {
+            padding: 1.25rem 2.5rem;
+            background: var(--white);
+            color: var(--dark-text);
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-download-large:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-apk {
+            background: var(--green-accent);
+            color: var(--white);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-apk:hover {
+            background: #16a34a;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .security-notice {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 700px;
+            text-align: left;
+        }
+
+        .security-notice h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .security-notice ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .security-notice li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .security-notice li::before {
+            content: "🔒";
+            position: absolute;
+            left: 0;
+        }
+
+        .qr-code-container {
+            margin-top: 2rem;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: var(--white);
+            border-radius: 12px;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--gray-text);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--green-accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--green-accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.25rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .app-download-section h2 {
+                font-size: 2rem;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-download-large {
+                width: 100%;
+                max-width: 400px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .calculator-card {
+                padding: 1.5rem;
+            }
+
+            .app-download-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">AutoKredit.uz</a>
+            <nav>
+                <ul>
+                    <li><a href="#bosh">Bosh sahifa</a></li>
+                    <li><a href="#kalkulyator">Kalkulyator</a></li>
+                    <li><a href="#shartlar">Shartlar</a></li>
+                    <li><a href="#sharhlar">Sharhlar</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn-login">Kirish</a>
+                <a href="#yuklab-olish" class="btn-download">
+                    <span>📱</span>
+                    Ilovani yuklab olish
+                </a>
+            </div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="bosh">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Avtokredit 21% dan — orzuingizdagi mashinani bugun oling!</h1>
+                <p class="hero-subtitle">Ariza 2 daqiqada • Tasdiqlash 15 daqiqada • 800 mln so'm gacha</p>
+                <div class="hero-features">
+                    <div class="hero-feature">Past foiz stavkasi</div>
+                    <div class="hero-feature">Tez tasdiqlash</div>
+                    <div class="hero-feature">Onlayn ariza</div>
+                </div>
+            </div>
+
+            <!-- Calculator Card -->
+            <div class="calculator-card" id="kalkulyator">
+                <h3>Kredit kalkulyatori</h3>
+                
+                <div class="calc-input-group">
+                    <label for="loanAmount">Kredit summasi</label>
+                    <input type="range" id="loanAmount" min="20000000" max="800000000" step="5000000" value="100000000">
+                    <div class="calc-value-display">
+                        <span class="calc-value" id="loanAmountValue">100 000 000 so'm</span>
+                    </div>
+                </div>
+
+                <div class="calc-input-group">
+                    <label for="downPayment">Dastlabki to'lov (%)</label>
+                    <input type="range" id="downPayment" min="25" max="70" step="5" value="30">
+                    <div class="calc-value-display">
+                        <span class="calc-value" id="downPaymentValue">30%</span>
+                        <span class="calc-result-label" id="downPaymentAmount">30 000 000 so'm</span>
+                    </div>
+                </div>
+
+                <div class="calc-input-group">
+                    <label for="loanTerm">Muddat (yil)</label>
+                    <input type="range" id="loanTerm" min="1" max="7" step="1" value="3">
+                    <div class="calc-value-display">
+                        <span class="calc-value" id="loanTermValue">3 yil</span>
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <div class="calc-result-item">
+                        <span class="calc-result-label">Oylik to'lov:</span>
+                        <span class="calc-result-value highlight" id="monthlyPayment">2 500 000 so'm</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span class="calc-result-label">Umumiy foiz:</span>
+                        <span class="calc-result-value" id="totalInterest">20 000 000 so'm</span>
+                    </div>
+                    <div class="calc-result-item">
+                        <span class="calc-result-label">Jami to'lanadigan summa:</span>
+                        <span class="calc-result-value" id="totalAmount">120 000 000 so'm</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary">Ariza topshirish</button>
+                <p class="app-hint">💡 Ilovada tezroq va qulayroq!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="shartlar">
+        <div class="section-header">
+            <h2>Nega AutoKredit.uz?</h2>
+            <p>Biz sizga eng qulay shartlarni taklif qilamiz</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">📉</div>
+                <h3>Past foiz stavkasi</h3>
+                <p>21% dan boshlanadigan yillik foiz stavkasi. Shaffof va yashirin to'lovlarsiz. Kredit tarixingizga qarab maxsus chegirmalar.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>Tez tasdiqlash</h3>
+                <p>Ariza 2 daqiqada to'ldiriladi. Tasdiqlash 15 daqiqada. Pul 1 kun ichida hisobingizda. Hech qanday kutish va navbatlarsiz.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">📱</div>
+                <h3>Bankka bormasdan</h3>
+                <p>Butun jarayon onlayn. Hujjatlarni mobil ilovada yuklang. Video identifikatsiya orqali tasdiqlash. Uydan chiqmasdan kredit oling.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🤝</div>
+                <h3>Ishonchli hamkorlar</h3>
+                <p>O'zbekistonning yetakchi banklari bilan hamkorlik. Sizning ma'lumotlaringiz himoyalangan.</p>
+                <div class="partners-list">
+                    <span class="partner-badge">Hamkorbank</span>
+                    <span class="partner-badge">Ipoteka Bank</span>
+                    <span class="partner-badge">Agrobank</span>
+                    <span class="partner-badge">Xalq Banki</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="sharhlar">
+        <div class="section-header">
+            <h2>Mijozlarimiz fikrlari</h2>
+            <p>Minglab odamlar bizga ishonishdi</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">A</div>
+                    <div class="review-info">
+                        <h4>Alisher Karimov</h4>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-text">"Ilovada 10 daqiqada tasdiqlashdi! Cobalt oldim, foiz stavkasi 22% bo'ldi. Hujjatlar minimal, jarayon juda oson. Hammaga tavsiya qilaman!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">D</div>
+                    <div class="review-info">
+                        <h4>Dilnoza Rahimova</h4>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-text">"Bankka bormasdan kredit oldim. Tracker uchun 150 mln so'm, 5 yilga. Oylik to'lov qulay, hech qanday yashirin to'lovlar yo'q. Juda mamnunman!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">J</div>
+                    <div class="review-info">
+                        <h4>Jasur Toshmatov</h4>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-text">"Eng yaxshi shartlar! 21% foiz stavkasi bilan Gentra oldim. Qo'llab-quvvatlash xizmati a'lo darajada. Barcha savollarimga tezda javob berishdi."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">M</div>
+                    <div class="review-info">
+                        <h4>Madina Nurmatova</h4>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="review-text">"Dastlabki to'lov 30%, qolganini 4 yilga bo'lib to'layapman. Kalkulyator juda aniq, hech qanday farq yo'q. Shaffof va ishonchli xizmat!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-download-section" id="yuklab-olish">
+        <h2>Ilovani yuklab oling</h2>
+        <p>Mobil ilovamizda kredit olish yanada tezroq va qulayroq!</p>
+
+        <div class="download-buttons">
+            <a href="https://play.google.com/store" class="btn-download-large" target="_blank">
+                <span style="font-size: 2rem;">📱</span>
+                <span>Google Play'dan yuklab olish</span>
+            </a>
+            
+            <!-- Здесь замени 'autokredit-app.apk' на реальный путь к твоему APK-файлу, 
+                 например '/downloads/autokredit-latest.apk' или полный URL https://autokredit.uz/downloads/app.apk -->
+            <a href="autokredit-app.apk" download="AutoKredit_uz.apk" class="btn-download-large btn-apk">
+                <span style="font-size: 2rem;">📦</span>
+                <span>APK-ni to'g'ridan-to'g'ri yuklab olish</span>
+            </a>
+        </div>
+
+        <div class="security-notice">
+            <h4>🔒 Xavfsizlik bo'yicha muhim ma'lumot:</h4>
+            <ul>
+                <li>APK-ni faqat rasmiy saytdan (AutoKredit.uz) yuklang</li>
+                <li>Qurilmangizda "Noma'lum manbalardan o'rnatish" ni yoqing</li>
+                <li>Xavfsizlik uchun antivirusdan foydalaning</li>
+                <li>Shubhali havolalardan yuklash xavfli!</li>
+            </ul>
+        </div>
+
+        <div class="qr-code-container">
+            <p>Yoki QR-kodni skanerlang:</p>
+            <div class="qr-code">
+                <div>
+                    📱<br>
+                    QR-kod<br>
+                    (APK yuklab olish uchun)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>AutoKredit.uz</h4>
+                <p>O'zbekistonda eng qulay shartlarda avtokredit. Ishonch va shaffoflik bizning asosiy tamoyilimiz.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Havolalar</h4>
+                <ul>
+                    <li><a href="#bosh">Bosh sahifa</a></li>
+                    <li><a href="#kalkulyator">Kalkulyator</a></li>
+                    <li><a href="#shartlar">Shartlar</a></li>
+                    <li><a href="#sharhlar">Sharhlar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Kontaktlar</h4>
+                <ul>
+                    <li>📞 +998 71 123-45-67</li>
+                    <li>📧 info@autokredit.uz</li>
+                    <li>📍 Toshkent sh., Amir Temur ko'chasi 108</li>
+                    <li>🕐 Dush-Juma: 9:00 - 18:00</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Huquqiy</h4>
+                <ul>
+                    <li><a href="#">Maxfiylik siyosati</a></li>
+                    <li><a href="#">Foydalanish shartlari</a></li>
+                    <li><a href="#">Ommaviy oferta</a></li>
+                    <li><a href="#">Litsenziya: MB №0123</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>🔒</span>
+            <span>Ma'lumotlar himoyalangan • © 2026 AutoKredit.uz • Barcha huquqlar himoyalangan</span>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Calculator Logic
+        const loanAmountInput = document.getElementById('loanAmount');
+        const downPaymentInput = document.getElementById('downPayment');
+        const loanTermInput = document.getElementById('loanTerm');
+
+        const loanAmountValue = document.getElementById('loanAmountValue');
+        const downPaymentValue = document.getElementById('downPaymentValue');
+        const downPaymentAmount = document.getElementById('downPaymentAmount');
+        const loanTermValue = document.getElementById('loanTermValue');
+
+        const monthlyPaymentDisplay = document.getElementById('monthlyPayment');
+        const totalInterestDisplay = document.getElementById('totalInterest');
+        const totalAmountDisplay = document.getElementById('totalAmount');
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function calculateLoan() {
+            const totalPrice = parseInt(loanAmountInput.value);
+            const downPaymentPercent = parseInt(downPaymentInput.value);
+            const termYears = parseInt(loanTermInput.value);
+            
+            const downPaymentAmountCalc = totalPrice * (downPaymentPercent / 100);
+            const loanAmount = totalPrice - downPaymentAmountCalc;
+            
+            // Annual interest rate (realistic for Uzbekistan 2026)
+            const annualRate = 0.21; // 21%
+            const monthlyRate = annualRate / 12;
+            const termMonths = termYears * 12;
+            
+            // Annuity payment formula
+            const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, termMonths)) / 
+                                   (Math.pow(1 + monthlyRate, termMonths) - 1);
+            
+            const totalPayment = monthlyPayment * termMonths;
+            const totalInterest = totalPayment - loanAmount;
+            
+            // Update displays
+            loanAmountValue.textContent = formatNumber(totalPrice) + ' so\'m';
+            downPaymentValue.textContent = downPaymentPercent + '%';
+            downPaymentAmount.textContent = formatNumber(Math.round(downPaymentAmountCalc)) + ' so\'m';
+            loanTermValue.textContent = termYears + ' yil';
+            
+            monthlyPaymentDisplay.textContent = formatNumber(Math.round(monthlyPayment)) + ' so\'m';
+            totalInterestDisplay.textContent = formatNumber(Math.round(totalInterest)) + ' so\'m';
+            totalAmountDisplay.textContent = formatNumber(Math.round(totalPayment)) + ' so\'m';
+        }
+
+        loanAmountInput.addEventListener('input', calculateLoan);
+        downPaymentInput.addEventListener('input', calculateLoan);
+        loanTermInput.addEventListener('input', calculateLoan);
+
+        // Initial calculation
+        calculateLoan();
+
+        // Scroll Animation for Cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.benefit-card, .review-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Mobile Menu Toggle (basic functionality)
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav ul');
+
+        menuToggle.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            if (nav.style.display === 'flex') {
+                nav.style.position = 'absolute';
+                nav.style.top = '70px';
+                nav.style.left = '0';
+                nav.style.right = '0';
+                nav.style.background = 'white';
+                nav.style.flexDirection = 'column';
+                nav.style.padding = '1rem';
+                nav.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
